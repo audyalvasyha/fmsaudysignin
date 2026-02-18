@@ -1,0 +1,27 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// --- MODEL FMS ---
+
+model Vehicle {
+  id              String   @id @default(cuid())
+  internalCode    String   @unique
+  licensePlate    String
+  brand           String?
+  model           String?
+  year            Int      @default(0)
+  type            String?
+  odometer        Int      @default(0)
+  lastServiceOdo  Int      @default(0) // <--- PASTIKAN BARIS INI ADA
+  status          String   @default("AVAILABLE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
